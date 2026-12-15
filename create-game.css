@@ -1,0 +1,644 @@
+.setup-main {
+  padding: 48px 0 74px;
+}
+
+.setup-intro {
+  margin: 0 0 32px;
+  text-align: center;
+  animation: rise-in 650ms both;
+}
+
+.setup-intro .eyebrow {
+  justify-content: center;
+  margin-bottom: 13px;
+}
+
+.setup-intro h1 {
+  margin-bottom: 11px;
+  font-size: clamp(38px, 5vw, 56px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.setup-intro > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 20px;
+}
+
+.game-form {
+  padding: 27px 30px 26px;
+  border: 1px solid rgb(255 248 233 / 12%);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 2%));
+  box-shadow: 0 18px 55px rgb(0 0 0 / 11%);
+  animation: rise-in 700ms 80ms both;
+}
+
+.form-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.form-heading-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(240 199 122 / 28%);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.form-heading h2 {
+  margin: 1px 0 5px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.form-heading p,
+.players-heading p {
+  margin: 0;
+  color: #b6c4b8;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.form-field {
+  min-width: 0;
+  margin-bottom: 17px;
+}
+
+.form-field > label,
+.label-with-note label {
+  display: block;
+  margin-bottom: 7px;
+  color: #e8eee4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form-field label > span[aria-hidden="true"] {
+  color: #e6a18c;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 248 233 / 16%);
+  border-radius: 4px;
+  outline: none;
+  background: rgb(3 24 20 / 37%);
+  color: var(--cream);
+  font: 12px var(--sans);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.form-field input::placeholder {
+  color: #84988a;
+  opacity: 1;
+}
+
+.form-field input:focus {
+  border-color: rgb(240 199 122 / 75%);
+  background: rgb(3 24 20 / 57%);
+  box-shadow: 0 0 0 3px rgb(240 199 122 / 10%);
+}
+
+.form-field input:focus-visible,
+.player-remove:focus-visible,
+.add-player-button:focus-visible,
+.create-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.form-field input[type="date"] {
+  color-scheme: dark;
+}
+
+.label-with-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.label-with-note label {
+  margin-bottom: 7px;
+}
+
+.label-with-note > span,
+.optional {
+  color: #9fb0a2;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.player-count-field input {
+  max-width: 160px;
+}
+
+.players-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+
+.players-heading h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.players-count {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid rgb(240 199 122 / 21%);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.player-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(255 248 233 / 10%);
+  border-radius: 5px;
+  background: rgb(3 24 20 / 22%);
+  animation: player-in 220ms ease both;
+}
+
+.player-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.player-number {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.player-remove {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #c9aaa0;
+  cursor: pointer;
+  font: 10px var(--sans);
+  transition: color 160ms ease;
+}
+
+.player-remove:hover:not(:disabled) {
+  color: #ffb6a2;
+}
+
+.player-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.player-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.player-fields .form-field {
+  margin: 0;
+}
+
+.player-fields .form-field > label {
+  margin-bottom: 5px;
+  color: #b6c4b8;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.player-fields .form-field input {
+  min-height: 39px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.add-player-button {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 0 10px;
+  border: 1px dashed rgb(240 199 122 / 38%);
+  border-radius: 4px;
+  background: transparent;
+  color: #f0d496;
+  cursor: pointer;
+  font: 600 10px var(--sans);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.add-player-button:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgb(240 199 122 / 7%);
+}
+
+.add-player-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.add-player-button > span {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.form-divider {
+  height: 1px;
+  margin: 21px 0;
+  background: rgb(255 248 233 / 11%);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.budget-input {
+  position: relative;
+}
+
+.form-error {
+  min-height: 17px;
+  margin: 0 0 7px;
+  color: #f1d395;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.form-error.is-error {
+  color: #ffb6a2;
+}
+
+.form-error.is-success {
+  color: #b9dcae;
+}
+
+.create-button {
+  width: 100%;
+  min-height: 47px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+.create-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.form-footnote {
+  margin: 10px 0 0;
+  color: #93a697;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.holiday-card {
+  position: sticky;
+  top: 24px;
+  overflow: hidden;
+  padding: 23px 24px 25px;
+  border: 1px solid rgb(240 199 122 / 17%);
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgb(240 199 122 / 11%), transparent 58%),
+    linear-gradient(155deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1%));
+  text-align: center;
+  animation: rise-in 750ms 150ms both;
+}
+
+.holiday-card-art {
+  position: relative;
+  display: grid;
+  height: 176px;
+  place-items: center;
+}
+
+.holiday-card-art::before {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgb(240 199 122 / 12%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(240 199 122 / 10%), transparent 72%);
+  content: "";
+}
+
+.art-tree {
+  z-index: 1;
+  font-size: 99px;
+  filter: drop-shadow(0 10px 16px rgb(0 0 0 / 25%));
+  animation: tree-float 5s ease-in-out infinite;
+}
+
+.art-santa,
+.art-gift,
+.art-bell,
+.art-sparkle {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 20%));
+}
+
+.art-santa {
+  top: 15px;
+  left: 23px;
+  font-size: 37px;
+  animation: bob 4.1s ease-in-out infinite;
+}
+
+.art-gift-one {
+  right: 24px;
+  bottom: 20px;
+  font-size: 37px;
+  transform: rotate(9deg);
+}
+
+.art-gift-two {
+  bottom: 13px;
+  left: 27px;
+  font-size: 31px;
+  transform: rotate(-9deg);
+}
+
+.art-bell {
+  top: 30px;
+  right: 24px;
+  font-size: 27px;
+  animation: ring 4.5s ease-in-out infinite;
+  transform-origin: 50% 12%;
+}
+
+.art-sparkle {
+  color: var(--gold);
+  text-shadow: 0 0 11px rgb(240 199 122 / 60%);
+}
+
+.art-sparkle-one {
+  top: 16px;
+  right: 83px;
+  font-size: 18px;
+}
+
+.art-sparkle-two {
+  bottom: 38px;
+  left: 72px;
+  font-size: 17px;
+}
+
+.holiday-card-kicker {
+  margin: 8px 0 9px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.holiday-card h2 {
+  margin: 0 0 11px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.holiday-card h2 em {
+  color: var(--gold);
+}
+
+.holiday-card-copy {
+  max-width: 230px;
+  margin: 0 auto;
+  color: #bdc9bc;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.holiday-card-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 19px 0 12px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.holiday-card-rule::before,
+.holiday-card-rule::after {
+  height: 1px;
+  flex: 1;
+  background: rgb(240 199 122 / 24%);
+  content: "";
+}
+
+.holiday-card-signoff {
+  margin: 0;
+  color: #d7dfd3;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+}
+
+@keyframes player-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 850px) {
+  .setup-layout {
+    grid-template-columns: minmax(0, 1fr) 255px;
+    gap: 14px;
+  }
+
+  .game-form {
+    padding: 23px 21px;
+  }
+
+  .holiday-card {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+}
+
+@media (max-width: 680px) {
+  .setup-main {
+    padding: 39px 0 55px;
+  }
+
+  .setup-intro {
+    margin-bottom: 25px;
+  }
+
+  .setup-intro h1 {
+    font-size: clamp(35px, 9.5vw, 48px);
+  }
+
+  .setup-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .holiday-card {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: minmax(100px, 0.75fr) 1.25fr;
+    align-items: center;
+    gap: 0 14px;
+    padding: 14px 18px;
+    text-align: left;
+  }
+
+  .holiday-card-art {
+    grid-row: span 5;
+    height: 150px;
+  }
+
+  .holiday-card-art::before {
+    width: 130px;
+    height: 130px;
+  }
+
+  .art-tree {
+    font-size: 80px;
+  }
+
+  .art-santa {
+    left: 0;
+    font-size: 30px;
+  }
+
+  .art-bell {
+    right: 0;
+    font-size: 23px;
+  }
+
+  .art-gift-one {
+    right: 0;
+    font-size: 29px;
+  }
+
+  .art-gift-two {
+    left: 0;
+    font-size: 25px;
+  }
+
+  .art-sparkle-one {
+    right: 54px;
+  }
+
+  .art-sparkle-two {
+    left: 44px;
+  }
+
+  .holiday-card-kicker {
+    margin: 2px 0 7px;
+  }
+
+  .holiday-card h2 {
+    margin-bottom: 7px;
+    font-size: 23px;
+  }
+
+  .holiday-card-copy {
+    max-width: none;
+    margin: 0;
+    font-size: 10px;
+  }
+
+  .holiday-card-rule {
+    margin: 10px 0 6px;
+  }
+
+  .holiday-card-signoff {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .game-form {
+    padding: 20px 15px;
+  }
+
+  .player-card {
+    padding: 10px;
+  }
+
+  .player-fields,
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .player-fields .form-field input {
+    min-height: 41px;
+  }
+
+  .holiday-card {
+    grid-template-columns: 105px 1fr;
+    gap: 0 10px;
+    padding: 12px;
+  }
+
+  .holiday-card-art {
+    height: 133px;
+  }
+
+  .holiday-card-art::before {
+    width: 105px;
+    height: 105px;
+  }
+
+  .art-tree {
+    font-size: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card {
+    animation: none;
+  }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Set up your Christmas Play Secret Santa gift exchange."
+    />
+    <meta name="theme-color" content="#092b24" />
+    <title>Create Your Secret Santa Game — Christmas Play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="create-game.css" />
+    <script src="script.js" defer></script>
+    <script src="create-game.js" defer></script>
+  </head>
+  <body>
+    <canvas class="snowfall" aria-hidden="true"></canvas>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Christmas Play home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>Christmas <strong>Play</strong></span>
+        </a>
+        <a class="header-link" href="index.html">
+          <span aria-hidden="true">←</span> Back home
+        </a>
+      </header>
+
+      <main class="setup-main">
+        <section class="setup-intro" aria-labelledby="setup-title">
+          <p class="eyebrow"><span></span> Your holiday tradition starts here</p>
+          <h1 id="setup-title">Let's Create Some<br /><em>Christmas Magic!</em></h1>
+          <p>Gather your people and set the scene for a little seasonal surprise.</p>
+        </section>
+
+        <div class="setup-layout">
+          <form class="game-form" id="game-form">
+            <div class="form-heading">
+              <span class="form-heading-icon" aria-hidden="true">✧</span>
+              <div>
+                <h2>Create your game</h2>
+                <p>Just the essentials to get the festivities started.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="game-name">Game name <span aria-hidden="true">*</span></label>
+              <input
+                id="game-name"
+                name="gameName"
+                type="text"
+                placeholder="e.g. The Johnson Family Christmas"
+                maxlength="80"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <div class="form-field player-count-field">
+              <div class="label-with-note">
+                <label for="player-count">Number of players <span aria-hidden="true">*</span></label>
+                <span>2–50 players</span>
+              </div>
+              <input
+                id="player-count"
+                name="playerCount"
+                type="number"
+                min="2"
+                max="50"
+                step="1"
+                value="3"
+                required
+              />
+            </div>
+
+            <div class="players-heading">
+              <div>
+                <h3>Your players</h3>
+                <p>Name and email for each person joining in.</p>
+              </div>
+              <span
+                class="players-count"
+                id="players-count-label"
+                aria-live="polite"
+                aria-atomic="true"
+              >3 players</span>
+            </div>
+            <ol class="player-list" id="player-list" aria-label="Player details"></ol>
+            <button class="add-player-button" id="add-player" type="button">
+              <span aria-hidden="true">+</span> Add a player
+            </button>
+
+            <div class="form-divider"></div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="exchange-date">Gift exchange date <span aria-hidden="true">*</span></label>
+                <input id="exchange-date" name="exchangeDate" type="date" required />
+              </div>
+              <div class="form-field">
+                <label for="gift-budget">Gift budget <span class="optional">(optional)</span></label>
+                <div class="budget-input">
+                  <input
+                    id="gift-budget"
+                    name="giftBudget"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="e.g. 25"
+                    inputmode="decimal"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p class="form-error" id="form-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary create-button" type="submit">
+              Create Game <span aria-hidden="true">→</span>
+            </button>
+            <p class="form-footnote">No invitations will be sent just yet — this is a preview.</p>
+          </form>
+
+          <aside class="holiday-card" aria-label="A little Secret Santa inspiration">
+            <div class="holiday-card-art" aria-hidden="true">
+              <span class="art-sparkle art-sparkle-one">✦</span>
+              <span class="art-sparkle art-sparkle-two">✧</span>
+              <span class="art-tree">🎄</span>
+              <span class="art-santa">🎅</span>
+              <span class="art-gift art-gift-one">🎁</span>
+              <span class="art-gift art-gift-two">🎁</span>
+              <span class="art-bell">🔔</span>
+            </div>
+            <p class="holiday-card-kicker">The best kind of surprise</p>
+            <h2>Make room<br />for a little <em>magic.</em></h2>
+            <p class="holiday-card-copy">
+              A thoughtful gift, a shared laugh, and a memory that stays long
+              after the tree comes down.
+            </p>
+            <div class="holiday-card-rule"><span>❄</span></div>
+            <p class="holiday-card-signoff">Let the giving begin</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Christmas <strong>Play</strong></span>
+        <span>Made with <span class="footer-heart" aria-label="love">♥</span> for the holiday season</span>
+      </footer>
+    </div>
+  </body>
+</html>

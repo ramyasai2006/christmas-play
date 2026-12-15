@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Play — Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <canvas class="snowfall" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+
+        <header class="site-header">
+
+            <a href="index.html" class="brand">
+                <span class="brand-mark">✦</span>
+                Christmas <strong>Play</strong>
+            </a>
+
+            <div style="display:flex; gap:15px; align-items:center;">
+
+                <a href="index.html" class="header-link">
+                    ← Back home
+                </a>
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="header-link"
+                    style="background:transparent; border:1px solid rgba(255,255,255,0.3); padding:10px 16px; border-radius:6px; cursor:pointer; font:inherit;"
+                >
+                    Logout ↗
+                </button>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            <section class="dashboard-hero">
+
+                <p class="eyebrow">
+                    <span></span>
+                    YOUR CHRISTMAS COLLECTION
+                </p>
+
+                <h1>
+                    Your Christmas <em>Dashboard.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Every game, every player, and every little
+                    Christmas surprise — all in one place.
+                </p>
+
+                <a href="create-game.html" class="button button-primary">
+                    Create New Game <span>→</span>
+                </a>
+
+            </section>
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <span class="stat-icon">🎮</span>
+                    <p>Total Games</p>
+                    <h2 id="totalGames">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">👥</span>
+                    <p>Total Players</p>
+                    <h2 id="totalPlayers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🎁</span>
+                    <p>Active Games</p>
+                    <h2 id="activeGames">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✦</span>
+                    <p>Completed Games</p>
+                    <h2 id="completedGames">0</h2>
+                </div>
+
+            </section>
+
+            <section class="games-section">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        <span></span>
+                        THE JOY IS IN THE SURPRISE
+                    </p>
+
+                    <h2>Your <em>Games</em></h2>
+
+                    <p>
+                        Keep track of your Secret Santa celebrations.
+                    </p>
+
+                </div>
+
+                <div class="filter-container">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by game name or game code..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="">All Games</option>
+                        <option value="pending">Pending</option>
+                        <option value="assigned">Assigned</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <button id="searchBtn">
+                        Search →
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Game Name</th>
+                                <th>Game Code</th>
+                                <th>Exchange Date</th>
+                                <th>Players</th>
+                                <th>Emails Sent</th>
+                                <th>Budget</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="gamesTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    Loading your Christmas games...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="message" class="message"></p>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+
+            <span>
+                Made for the people who make Christmas.
+            </span>
+
+            <span>
+                Made with <strong>♥</strong> Christmas Play
+            </span>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+
+    <script>
+        const logoutButton = document.getElementById("logoutBtn");
+
+        logoutButton.addEventListener("click", () => {
+            localStorage.removeItem("christmasPlayToken");
+            localStorage.removeItem("christmasPlayUser");
+
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

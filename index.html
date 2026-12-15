@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bring everyone together for a little Christmas magic. Make your Christmas more special with Christmas Play Secret Santa." />
+  <meta name="theme-color" content="#092b24" />
+
+  <title>Christmas Play — Secret Santa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <canvas class="snowfall" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+
+      <a class="brand" href="index.html" aria-label="Christmas Play home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Christmas <strong>Play</strong></span>
+      </a>
+
+      <nav style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+
+        <a class="header-link" href="#how-it-works">
+          The tradition ↗
+        </a>
+
+        <a class="header-link" href="login.html">
+          Login
+        </a>
+
+        <a class="header-link" href="register.html">
+          Register
+        </a>
+
+        <a class="header-link" href="dashboard.html">
+          Dashboard
+        </a>
+
+      </nav>
+
+    </header>
+
+    <main>
+
+      <section class="hero" aria-labelledby="hero-title">
+
+        <div class="hero-copy">
+
+          <p class="eyebrow">
+            <span></span> A little holiday magic
+          </p>
+
+          <h1 id="hero-title">
+            Welcome to<br />Christmas <em>Play</em>
+          </h1>
+
+          <p class="hero-subtitle">
+            Make Your Christmas More Special!
+          </p>
+
+          <p class="hero-description">
+            Gather your favorite people, share a little joy, and make this
+            Christmas one to remember.
+          </p>
+
+          <a class="button button-primary" href="create-game.html">
+            Get Started <span aria-hidden="true">→</span>
+          </a>
+
+          <div class="hero-note">
+            <span class="note-stars" aria-hidden="true">✳ ✳ ✳</span>
+            <span>Made for the people who make Christmas</span>
+          </div>
+
+        </div>
+
+        <div class="holiday-scene" aria-label="Christmas tree surrounded by presents">
+
+          <div class="scene-glow"></div>
+
+          <span class="decoration decoration-santa" aria-hidden="true">🎅</span>
+          <span class="decoration decoration-bell" aria-hidden="true">🔔</span>
+          <span class="decoration decoration-snowman" aria-hidden="true">⛄</span>
+
+          <span class="decoration decoration-sparkle sparkle-one" aria-hidden="true">✦</span>
+          <span class="decoration decoration-sparkle sparkle-two" aria-hidden="true">✧</span>
+          <span class="decoration decoration-sparkle sparkle-three" aria-hidden="true">✦</span>
+
+          <div class="tree-illustration" aria-hidden="true">
+            <span class="tree-star">★</span>
+            <span class="tree-layer tree-layer-one"></span>
+            <span class="tree-layer tree-layer-two"></span>
+            <span class="tree-layer tree-layer-three"></span>
+            <span class="tree-trunk"></span>
+
+            <span class="tree-light light-one"></span>
+            <span class="tree-light light-two"></span>
+            <span class="tree-light light-three"></span>
+            <span class="tree-light light-four"></span>
+            <span class="tree-light light-five"></span>
+            <span class="tree-light light-six"></span>
+          </div>
+
+          <div class="gifts" aria-hidden="true">
+            <span class="gift gift-red"><i></i><b></b></span>
+            <span class="gift gift-gold"><i></i><b></b></span>
+            <span class="gift gift-green"><i></i><b></b></span>
+          </div>
+
+          <div class="scene-caption">
+            <span class="caption-icon" aria-hidden="true">❄</span>
+            <span>Let the giving begin</span>
+          </div>
+
+        </div>
+
+        <span class="hero-decoration hero-decoration-left" aria-hidden="true">❄</span>
+        <span class="hero-decoration hero-decoration-right" aria-hidden="true">✧</span>
+
+      </section>
+
+      <section class="tradition" id="how-it-works" aria-labelledby="tradition-title">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">
+            <span></span> The joy is in the surprise
+          </p>
+
+          <h2 id="tradition-title">
+            A tradition worth <em>sharing</em>
+          </h2>
+
+          <p>
+            One thoughtful gift can make the whole season brighter.
+          </p>
+
+        </div>
+
+        <div class="steps">
+
+          <article class="step-card">
+            <span class="step-icon" aria-hidden="true">🧑‍🤝‍🧑</span>
+            <span class="step-number">01</span>
+            <h3>Bring your people</h3>
+            <p>Friends, family, teammates — the more the merrier.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-icon" aria-hidden="true">🎁</span>
+            <span class="step-number">02</span>
+            <h3>Share the surprise</h3>
+            <p>Pick a name and find a little something just for them.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-icon" aria-hidden="true">✨</span>
+            <span class="step-number">03</span>
+            <h3>Make some magic</h3>
+            <p>Gather round, unwrap, and make a memory together.</p>
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+      <span>Christmas <strong>Play</strong></span>
+
+      <span>
+        Made with <span class="footer-heart" aria-label="love">♥</span>
+        for the holiday season
+      </span>
+
+    </footer>
+
+  </div>
+
+</body>
+</html>
