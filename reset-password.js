@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/auth/reset-password";
+const API_URL = "https://christmas-play.onrender.com/api/auth/reset-password";
 
 const form = document.getElementById("reset-password-form");
 const message = document.getElementById("reset-password-message");

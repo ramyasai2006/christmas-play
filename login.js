@@ -1,5 +1,6 @@
 (() => {
-  const API_BASE_URL = "http://localhost:5000";
+  // Live Backend URL
+  const API_BASE_URL = "https://christmas-play.onrender.com";
 
   const form = document.querySelector("#login-form");
   const message = document.querySelector("#login-message");
@@ -29,10 +30,11 @@
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Login failed.");
+        throw new Error(result.message || result.error || "Login failed.");
       }
 
       localStorage.setItem("christmasPlayToken", result.token);
+
       localStorage.setItem(
         "christmasPlayUser",
         JSON.stringify(result.user)
@@ -42,14 +44,16 @@
       message.className = "is-success";
 
       setTimeout(() => {
-       window.location.href = "dashboard.html";
+        window.location.href = "dashboard.html";
       }, 1500);
 
     } catch (error) {
       message.textContent = error.message;
       message.className = "is-error";
+
     } finally {
       submitButton.disabled = false;
     }
   });
+
 })();

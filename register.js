@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE_URL = "http://localhost:5000";
+  const API_BASE_URL = "https://christmas-play.onrender.com";
 
   const form = document.querySelector("#register-form");
   const message = document.querySelector("#register-message");

@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://christmas-play.onrender.com";
 
 // Check login
 const token = localStorage.getItem("christmasPlayToken");
