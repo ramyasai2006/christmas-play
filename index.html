@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bring everyone together for a little Christmas magic. Make your Christmas more special with Christmas Play Secret Santa." />
+
+  <meta name="description"
+    content="Bring everyone together for a little Christmas magic. Make your Christmas more special with Christmas Play Secret Santa." />
+
   <meta name="theme-color" content="#092b24" />
 
   <title>Christmas Play — Secret Santa</title>
@@ -11,16 +15,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+
   <script src="script.js" defer></script>
 </head>
 
 <body>
+
   <canvas class="snowfall" aria-hidden="true"></canvas>
 
   <div class="page-shell">
+
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -35,11 +45,11 @@
           The tradition ↗
         </a>
 
-        <a class="header-link" href="login.html">
+        <a class="header-link auth-button" href="login.html">
           Login
         </a>
 
-        <a class="header-link" href="register.html">
+        <a class="header-link auth-button register-button" href="register.html">
           Register
         </a>
 
@@ -51,7 +61,12 @@
 
     </header>
 
+
+    <!-- MAIN CONTENT -->
+
     <main>
+
+      <!-- HERO SECTION -->
 
       <section class="hero" aria-labelledby="hero-title">
 
@@ -74,7 +89,9 @@
             Christmas one to remember.
           </p>
 
-          <a class="button button-primary" href="create-game.html">
+          <!-- GET STARTED BUTTON -->
+
+          <a class="button button-primary" href="#" id="getStartedButton">
             Get Started <span aria-hidden="true">→</span>
           </a>
 
@@ -84,6 +101,9 @@
           </div>
 
         </div>
+
+
+        <!-- CHRISTMAS TREE SCENE -->
 
         <div class="holiday-scene" aria-label="Christmas tree surrounded by presents">
 
@@ -98,10 +118,13 @@
           <span class="decoration decoration-sparkle sparkle-three" aria-hidden="true">✦</span>
 
           <div class="tree-illustration" aria-hidden="true">
+
             <span class="tree-star">★</span>
+
             <span class="tree-layer tree-layer-one"></span>
             <span class="tree-layer tree-layer-two"></span>
             <span class="tree-layer tree-layer-three"></span>
+
             <span class="tree-trunk"></span>
 
             <span class="tree-light light-one"></span>
@@ -110,12 +133,15 @@
             <span class="tree-light light-four"></span>
             <span class="tree-light light-five"></span>
             <span class="tree-light light-six"></span>
+
           </div>
 
           <div class="gifts" aria-hidden="true">
+
             <span class="gift gift-red"><i></i><b></b></span>
             <span class="gift gift-gold"><i></i><b></b></span>
             <span class="gift gift-green"><i></i><b></b></span>
+
           </div>
 
           <div class="scene-caption">
@@ -129,6 +155,9 @@
         <span class="hero-decoration hero-decoration-right" aria-hidden="true">✧</span>
 
       </section>
+
+
+      <!-- HOW IT WORKS SECTION -->
 
       <section class="tradition" id="how-it-works" aria-labelledby="tradition-title">
 
@@ -151,24 +180,44 @@
         <div class="steps">
 
           <article class="step-card">
+
             <span class="step-icon" aria-hidden="true">🧑‍🤝‍🧑</span>
             <span class="step-number">01</span>
+
             <h3>Bring your people</h3>
-            <p>Friends, family, teammates — the more the merrier.</p>
+
+            <p>
+              Friends, family, teammates — the more the merrier.
+            </p>
+
           </article>
 
+
           <article class="step-card">
+
             <span class="step-icon" aria-hidden="true">🎁</span>
             <span class="step-number">02</span>
+
             <h3>Share the surprise</h3>
-            <p>Pick a name and find a little something just for them.</p>
+
+            <p>
+              Pick a name and find a little something just for them.
+            </p>
+
           </article>
 
+
           <article class="step-card">
+
             <span class="step-icon" aria-hidden="true">✨</span>
             <span class="step-number">03</span>
+
             <h3>Make some magic</h3>
-            <p>Gather round, unwrap, and make a memory together.</p>
+
+            <p>
+              Gather round, unwrap, and make a memory together.
+            </p>
+
           </article>
 
         </div>
@@ -176,6 +225,9 @@
       </section>
 
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer class="site-footer">
 
@@ -190,5 +242,42 @@
 
   </div>
 
+
+  <!-- LOGIN / REGISTER POPUP -->
+
+  <div class="login-modal" id="loginModal">
+
+    <div class="login-modal-card">
+
+      <button class="modal-close" id="closeModal" aria-label="Close popup">
+        &times;
+      </button>
+
+      <div class="modal-icon">🎄</div>
+
+      <h2>Welcome to Christmas Play!</h2>
+
+      <p>
+        For a better experience, please Login or Register
+        first to continue your Christmas celebration.
+      </p>
+
+      <div class="modal-actions">
+
+        <a href="login.html" class="modal-action-button">
+          Login
+        </a>
+
+        <a href="register.html" class="modal-action-button">
+          Register
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </body>
+
 </html>

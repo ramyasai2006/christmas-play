@@ -20,6 +20,7 @@ function generateAssignments(players) {
 
     for (let i = shuffledPlayers.length - 1; i > 0; i--) {
       const j = randomBytes(4).readUInt32BE(0) % (i + 1);
+
       [shuffledPlayers[i], shuffledPlayers[j]] = [
         shuffledPlayers[j],
         shuffledPlayers[i],
@@ -86,6 +87,7 @@ async function sendSecretSantaEmail(game, assignment) {
   const giverName = escapeHtml(giver.name);
   const recipientName = escapeHtml(recipient.name);
   const gameName = escapeHtml(game.name);
+  const gameCode = escapeHtml(game.gameCode);
 
   await transporter.sendMail({
     from: `"Christmas Play 🎄" <${process.env.EMAIL_USER}>`,
@@ -95,9 +97,13 @@ async function sendSecretSantaEmail(game, assignment) {
     text: `
 Merry Christmas, ${giver.name}!
 
+Welcome to Christmas Play!
+
+Game Name: ${game.name}
+Game Code: ${game.gameCode}
+
 Your Secret Santa recipient is ${recipient.name}.
 
-Game: ${game.name}
 Exchange Date: ${exchangeDate}
 Gift Budget: ₹${game.giftBudget ?? "Not specified"}
 
@@ -108,14 +114,46 @@ Wishing you a joyful Christmas!
 
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #fffaf0;">
-        <h1 style="color: #b22222;">🎄 Merry Christmas, ${giverName}!</h1>
+
+        <h1 style="color: #b22222;">
+          🎄 Merry Christmas, ${giverName}!
+        </h1>
+
         <p>Welcome to <strong>${gameName}</strong>!</p>
+
+        <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px;">
+
+          <p>
+            <strong>Game Name:</strong> ${gameName}
+          </p>
+
+          <p>
+            <strong>Game Code:</strong> ${gameCode}
+          </p>
+
+        </div>
+
         <p>Your Secret Santa recipient is:</p>
-        <h2 style="color: #228b22;">🎁 ${recipientName}</h2>
-        <p><strong>Exchange Date:</strong> ${exchangeDate}</p>
-        <p><strong>Gift Budget:</strong> ₹${game.giftBudget ?? "Not specified"}</p>
+
+        <h2 style="color: #228b22;">
+          🎁 ${recipientName}
+        </h2>
+
+        <p>
+          <strong>Exchange Date:</strong> ${exchangeDate}
+        </p>
+
+        <p>
+          <strong>Gift Budget:</strong>
+          ₹${game.giftBudget ?? "Not specified"}
+        </p>
+
         <p>Remember to keep your assignment a secret!</p>
-        <h3 style="color: #b22222;">Wishing you a joyful Christmas! ❤️</h3>
+
+        <h3 style="color: #b22222;">
+          Wishing you a joyful Christmas! ❤️
+        </h3>
+
       </div>
     `,
   });
@@ -257,7 +295,6 @@ async function getGames(request, response, next) {
     const search = String(request.query.search || "").trim();
     const status = String(request.query.status || "").trim();
 
-    // Only games created by the logged-in user
     const ownerFilter = {
       createdBy: request.user.userId,
     };
@@ -366,8 +403,49 @@ async function getGames(request, response, next) {
   }
 }
 
+// VIEW GAME DETAILS
+async function getGameDetails(request, response, next) {
+  try {
+    const gameCode = String(request.params.gameCode || "")
+      .trim()
+      .toUpperCase();
+
+    // Only the game creator can view game details
+    const game = await Game.findOne({
+      gameCode,
+      createdBy: request.user.userId,
+    })
+      .select("name gameCode players.name")
+      .lean();
+
+    if (!game) {
+      return response.status(404).json({
+        error: "Game not found or access denied.",
+      });
+    }
+
+    const participants = game.players.map(
+      (player) => player.name
+    );
+
+    return response.status(200).json({
+      message: "Game details fetched successfully.",
+
+      game: {
+        gameName: game.name,
+        gameCode: game.gameCode,
+        totalParticipants: participants.length,
+        participants,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   createGame,
   assignSecretSanta,
   getGames,
+  getGameDetails,
 };

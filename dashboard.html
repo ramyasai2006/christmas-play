@@ -13,6 +13,52 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        .dashboard-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+        .view-details-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 24px;
+            border: 1px solid #f0c77a;
+            border-radius: 5px;
+            background: transparent;
+            color: #f0c77a;
+            font-family: "DM Sans", sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .view-details-button:hover {
+            background: #f0c77a;
+            color: #183229;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 500px) {
+            .dashboard-actions {
+                flex-direction: column;
+            }
+
+            .dashboard-actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -65,9 +111,17 @@
                     Christmas surprise — all in one place.
                 </p>
 
-                <a href="create-game.html" class="button button-primary">
-                    Create New Game <span>→</span>
-                </a>
+                <div class="dashboard-actions">
+
+                    <a href="create-game.html" class="button button-primary">
+                        Create New Game <span>→</span>
+                    </a>
+
+                    <a href="game-details.html" class="view-details-button">
+                        ✦ View Game Details →
+                    </a>
+
+                </div>
 
             </section>
 

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Play — Game Details</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --forest: #092b24;
+            --forest-deep: #061f1b;
+            --cream: #fff8e9;
+            --muted: #c3d0c3;
+            --gold: #f0c77a;
+            --red: #c64b48;
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "DM Sans", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 75% 13%, rgb(33 82 62 / 48%), transparent 34rem),
+                radial-gradient(ellipse at 8% 52%, rgb(18 64 49 / 30%), transparent 32rem),
+                var(--forest);
+            color: var(--cream);
+            font-family: var(--sans);
+        }
+
+        .snowfall {
+            position: fixed;
+            z-index: 3;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            width: min(1000px, calc(100% - 64px));
+            margin: auto;
+        }
+
+        .site-header {
+            display: flex;
+            height: 88px;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgb(255 248 233 / 12%);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--cream);
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .brand strong {
+            color: var(--gold);
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border: 1px solid rgb(240 199 122 / 48%);
+            border-radius: 50%;
+            color: var(--gold);
+        }
+
+        .header-link {
+            color: #d3ddcf;
+            font-size: 12px;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        .header-link:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            padding: 75px 0 35px;
+            text-align: center;
+            animation: rise-in 850ms both;
+        }
+
+        .eyebrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.19em;
+        }
+
+        .eyebrow span {
+            width: 22px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        h1, h2 {
+            font-family: var(--serif);
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            margin: 0 0 15px;
+            font-size: clamp(38px, 5vw, 58px);
+            letter-spacing: -0.04em;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+        }
+
+        .hero p:last-child {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .details-section {
+            max-width: 680px;
+            margin: 25px auto 70px;
+            padding: 38px;
+            border: 1px solid rgb(240 199 122 / 20%);
+            border-radius: 8px;
+            background: linear-gradient(
+                145deg,
+                rgb(255 255 255 / 6%),
+                rgb(255 255 255 / 2%)
+            );
+            box-shadow: 0 20px 60px rgb(0 0 0 / 12%);
+            animation: rise-in 1000ms both;
+        }
+
+        .search-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            height: 48px;
+            padding: 0 15px;
+            border: 1px solid rgb(255 248 233 / 18%);
+            border-radius: 4px;
+            outline: none;
+            background: var(--forest-deep);
+            color: var(--cream);
+            font-family: var(--sans);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        input::placeholder {
+            color: #9eafa4;
+            text-transform: none;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+        }
+
+        button {
+            min-height: 48px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 4px;
+            background: var(--gold);
+            color: #183229;
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+
+        button:hover {
+            background: #f6d692;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message {
+            min-height: 20px;
+            margin-top: 15px;
+            color: var(--gold);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .game-card {
+            display: none;
+            margin-top: 30px;
+            padding-top: 28px;
+            border-top: 1px solid rgb(255 248 233 / 15%);
+        }
+
+        .game-card h2 {
+            margin: 0 0 25px;
+            color: var(--gold);
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            padding: 20px;
+            border: 1px solid rgb(255 248 233 / 12%);
+            border-radius: 5px;
+            background: rgb(255 255 255 / 3%);
+        }
+
+        .info-box p {
+            margin: 0 0 10px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .info-box h3 {
+            margin: 0;
+            color: var(--gold);
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .participants-heading {
+            margin: 0 0 17px;
+            color: var(--cream);
+            font-family: var(--serif);
+            font-size: 23px;
+        }
+
+        .participant-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .participant-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border: 1px solid rgb(255 248 233 / 10%);
+            border-radius: 4px;
+            background: rgb(255 255 255 / 3%);
+            color: #e5eadf;
+            font-size: 12px;
+        }
+
+        .participant-icon {
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .site-footer {
+            display: flex;
+            min-height: 75px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-top: 1px solid rgb(255 248 233 / 12%);
+            color: #aabaae;
+            font-size: 10px;
+        }
+
+        .site-footer strong {
+            color: var(--gold);
+        }
+
+        @keyframes rise-in {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-shell {
+                width: calc(100% - 36px);
+            }
+
+            .site-header {
+                height: 72px;
+            }
+
+            .hero {
+                padding: 55px 0 30px;
+            }
+
+            .details-section {
+                padding: 22px 16px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .game-info,
+            .participant-list {
+                grid-template-columns: 1fr;
+            }
+
+            .site-footer {
+                flex-direction: column;
+                justify-content: center;
+                padding: 18px 0;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas class="snowfall" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+
+        <header class="site-header">
+
+            <a href="index.html" class="brand">
+                <span class="brand-mark">✦</span>
+                Christmas <strong>Play</strong>
+            </a>
+
+            <a href="dashboard.html" class="header-link">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+        <main>
+
+            <section class="hero">
+
+                <p class="eyebrow">
+                    <span></span>
+                    THE MAGIC OF CHRISTMAS
+                    <span></span>
+                </p>
+
+                <h1>
+                    Discover Your <em>Game.</em>
+                </h1>
+
+                <p>
+                    Every game holds a little surprise.
+                    Enter your game code to discover the celebration.
+                </p>
+
+            </section>
+
+            <section class="details-section">
+
+                <label class="search-label" for="gameCode">
+                    ENTER YOUR GAME CODE
+                </label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="gameCode"
+                        placeholder="Enter your game code"
+                        maxlength="16"
+                    >
+
+                    <button id="viewButton" onclick="viewGameDetails()">
+                        Discover Game →
+                    </button>
+
+                </div>
+
+                <p id="message" class="message"></p>
+
+                <div class="game-card" id="detailsCard">
+
+                    <h2>✦ Game Information ✦</h2>
+
+                    <div class="game-info">
+
+                        <div class="info-box">
+                            <p>GAME NAME</p>
+                            <h3 id="gameName"></h3>
+                        </div>
+
+                        <div class="info-box">
+                            <p>GAME CODE</p>
+                            <h3 id="displayGameCode"></h3>
+                        </div>
+
+                        <div class="info-box">
+                            <p>TOTAL PARTICIPANTS</p>
+                            <h3 id="totalParticipants"></h3>
+                        </div>
+
+                    </div>
+
+                    <h3 class="participants-heading">
+                        🎁 The Participants
+                    </h3>
+
+                    <ul class="participant-list" id="participantList"></ul>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+
+            <span>
+                Made for the people who make Christmas.
+            </span>
+
+            <span>
+                Made with <strong>♥</strong> Christmas Play
+            </span>
+
+        </footer>
+
+    </div>
+
+    <script>
+        async function viewGameDetails() {
+
+            const gameCode = document
+                .getElementById("gameCode")
+                .value.trim()
+                .toUpperCase();
+
+            const message = document.getElementById("message");
+            const detailsCard = document.getElementById("detailsCard");
+            const viewButton = document.getElementById("viewButton");
+
+            detailsCard.style.display = "none";
+
+            if (!gameCode) {
+                message.textContent = "Please enter a Game Code.";
+                return;
+            }
+
+            const token = localStorage.getItem("christmasPlayToken");
+
+            if (!token) {
+                message.textContent = "Please login first.";
+                return;
+            }
+
+            message.textContent = "Discovering your Christmas game...";
+            viewButton.disabled = true;
+
+            try {
+
+                const response = await fetch(
+                    `http://127.0.0.1:5000/api/games/${encodeURIComponent(gameCode)}/details`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Unable to fetch game details."
+                    );
+                }
+
+                const game = data.game;
+
+                document.getElementById("gameName").textContent =
+                    game.gameName;
+
+                document.getElementById("displayGameCode").textContent =
+                    game.gameCode;
+
+                document.getElementById("totalParticipants").textContent =
+                    game.totalParticipants;
+
+                const participantList =
+                    document.getElementById("participantList");
+
+                participantList.innerHTML = "";
+
+                game.participants.forEach(name => {
+
+                    const listItem = document.createElement("li");
+
+                    const icon = document.createElement("span");
+                    icon.className = "participant-icon";
+                    icon.textContent = "✦";
+
+                    const nameText = document.createElement("span");
+                    nameText.textContent = name;
+
+                    listItem.appendChild(icon);
+                    listItem.appendChild(nameText);
+
+                    participantList.appendChild(listItem);
+
+                });
+
+                detailsCard.style.display = "block";
+
+                message.textContent = "Your game details are ready!";
+
+            } catch (error) {
+
+                message.textContent = error.message;
+
+            } finally {
+
+                viewButton.disabled = false;
+
+            }
+        }
+
+        // Snowfall animation
+        const canvas = document.querySelector(".snowfall");
+        const ctx = canvas.getContext("2d");
+
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            snowflakes = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 0.5,
+                speed: Math.random() * 0.8 + 0.3,
+                opacity: Math.random() * 0.6 + 0.2
+            }));
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 248, 233, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speed;
+
+                if (flake.y > canvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(drawSnow);
+        }
+
+        resizeCanvas();
+        drawSnow();
+
+        window.addEventListener("resize", resizeCanvas);
+    </script>
+
+</body>
+</html>

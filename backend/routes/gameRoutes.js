@@ -4,6 +4,7 @@ const {
   createGame,
   assignSecretSanta,
   getGames,
+  getGameDetails,
 } = require("../controllers/gameController");
 
 const { validateGame } = require("../middleware/validateGame");
@@ -19,5 +20,8 @@ router.post("/:gameCode/assign", authMiddleware, assignSecretSanta);
 
 // Login required to view games
 router.get("/", authMiddleware, getGames);
+
+// View Game Details
+router.get("/:gameCode/details", authMiddleware, getGameDetails);
 
 module.exports = router;
