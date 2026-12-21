@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/auth/forgot-password";
+const API_URL = "https://christmas-play.onrender.com/api/auth/forgot-password";
 
 const form = document.getElementById("forgot-password-form");
 const message = document.getElementById("forgot-password-message");
@@ -22,7 +22,7 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || "Unable to send reset link.");
+      throw new Error(data.message || data.error || "Unable to send reset link.");
     }
 
     message.textContent =
